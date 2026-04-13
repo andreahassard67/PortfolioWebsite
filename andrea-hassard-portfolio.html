@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrea Hassard-Escajeda | Biomedical Engineering Student</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--mg:#c2185b;--mg2:#d81b60;--mg3:#e91e80;--mg4:#f06292;--mg5:#f48fb1;
+--pk:#ad1457;--pkd:#880e4f;
+--blk:#000;--char:#0d050b;--dk:#120710;--dk2:#2a1020;--mid:#b06d93;--lt:#d3a2bf;--ofw:#f2e8ef;--wh:#fff;
+--body:'Outfit',sans-serif;--disp:'Instrument Serif',Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--blk);color:var(--ofw);overflow-x:hidden;-webkit-font-smoothing:antialiased;position:relative;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22100%22%20viewBox%3D%220%200%20400%20100%22%3E%3Cpath%20d%3D%22M0%2050%20L55%2050%20Q70%2050%2075%2044%20Q80%2038%2085%2044%20Q90%2050%20105%2050%20L165%2050%20L185%2050%20L192%2048%20L198%2050%20L200%2012%20L202%2088%20L208%2035%20L214%2050%20L235%2050%20L295%2050%20Q310%2050%20315%2044%20Q320%2038%20325%2044%20Q330%2050%20345%2050%20L400%2050%22%20fill%3D%22none%22%20stroke%3D%22rgba(194%2C24%2C91%2C0.07)%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat:repeat;background-size:400px 100px;
+}
+
+/* ─── STARTUP GREETING OVERLAY ─── */
+.startup-greeting{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at center,rgba(233,30,128,.18) 0%,rgba(13,5,11,.85) 48%,rgba(0,0,0,.96) 100%);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  opacity:1;
+  transition:opacity .6s ease;
+}
+.startup-greeting.fade-out{opacity:0}
+.startup-greeting span{
+  font-family:var(--disp);
+  font-size:clamp(2rem,5vw,2.8rem);
+  font-style:italic;
+  color:#000;
+  letter-spacing:.02em;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  text-align:center;
+}
+.startup-greeting span::after{
+  content:"|";
+  margin-left:0;
+  color:rgba(0,0,0,.75);
+  animation:introCaret .7s step-end infinite;
+}
+.startup-greeting span.done::after{content:""}
+@keyframes introCaret{50%{opacity:0}}
+
+/* ─── LANDING / WHEEL ─── */
+.landing{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;background:var(--blk)}
+.landing::before{content:'';position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(194,24,91,.06) 0%,transparent 70%);pointer-events:none;z-index:0}
+.landing::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:var(--blk);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ─── GLOBAL BIOMED BACKGROUND ART ─── */
+.site-art{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.site-art img{
+  width:min(94vw,1180px);
+  height:auto;
+  opacity:.22;
+  filter:grayscale(1) contrast(1.22) sepia(1) hue-rotate(276deg) saturate(7) brightness(.5);
+}
+
+.wheel-wrap{position:relative;width:520px;height:520px;z-index:1}
+
+/* Outer ring segments */
+.wheel-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(194,24,91,.2)}
+
+/* Photo circle in center */
+.wheel-photo{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:260px;height:260px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid var(--mg);
+  box-shadow:0 0 60px rgba(194,24,91,.2),0 0 120px rgba(194,24,91,.08);
+  z-index:10;
+  cursor:pointer;
+  transition:box-shadow .35s ease,border-color .35s ease,filter .35s ease;
+}
+.wheel-photo:hover,
+.wheel-photo:focus-visible{
+  border-color:var(--mg3);
+  box-shadow:0 0 95px rgba(233,30,128,.35),0 0 170px rgba(233,30,128,.18),0 0 240px rgba(233,30,128,.08);
+}
+.wheel-photo img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) brightness(1.02)}
+
+/* Name overlay */
+.wheel-name{
+  position:absolute;
+  left:0;
+  width:100%;
+  bottom:-170px;
+  text-align:center;
+  z-index:10;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.9rem;
+}
+.wheel-name h1{
+  font-family:var(--disp);font-size:2.9rem;font-weight:400;
+  color:var(--wh);letter-spacing:.02em;line-height:1.15;
+  width:100%;
+  margin:0;
+}
+.wheel-name h1 span{color:var(--mg3)}
+.wheel-name p{
+  font-size:.78rem;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--mg4);font-weight:400;
+  width:100%;
+  margin:0;
+}
+
+/* Nav items positioned around wheel */
+.nav-item{
+  position:absolute;
+  z-index:20;
+  text-decoration:none;
+  font-family:var(--body);
+  font-size:.75rem;
+  font-weight:500;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--mg4);
+  transition:all .35s cubic-bezier(.4,0,.2,1);
+  cursor:pointer;
+  white-space:nowrap;
+  transform:var(--nav-t);
+}
+.nav-item:hover{
+  color:var(--wh);
+  text-shadow:0 0 20px rgba(233,30,128,.5);
+  transform:var(--nav-t) scale(1.08);
+}
+.nav-item::before{
+  content:'';position:absolute;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--mg);
+  transition:all .35s;
+  display:none;
+}
+
+/* Nav items on circumference / 6 items at 60° intervals — positions match outer circle exactly */
+.nav-item:nth-of-type(1){top:0%;left:50%;--nav-t:translate(-50%,calc(-100% - 24px));text-align:center}
+
+.nav-item:nth-of-type(2){top:25%;left:93.30%;--nav-t:translate(24px,-50%)}
+
+.nav-item:nth-of-type(3){top:75%;left:93.30%;--nav-t:translate(24px,-50%)}
+
+.nav-item:nth-of-type(4){top:100%;left:50%;--nav-t:translate(-50%,24px);text-align:center}
+
+.nav-item:nth-of-type(5){top:75%;left:6.70%;--nav-t:translate(calc(-100% - 24px),-50%);text-align:right}
+
+.nav-item:nth-of-type(6){top:25%;left:6.70%;--nav-t:translate(calc(-100% - 24px),-50%);text-align:right}
+
+/* Connector lines from dots to circle */
+.wheel-lines{position:absolute;inset:0;z-index:5;pointer-events:none}
+.wheel-lines line{stroke:var(--mg);stroke-width:.5;opacity:.25}
+.wheel-lines circle{fill:var(--mg4);opacity:.9}
+
+/* Decorative rotating ring */
+.orbit{
+  position:absolute;inset:-20px;
+  border:1px dashed rgba(194,24,91,.12);
+  border-radius:50%;
+  animation:spin 60s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  color:var(--mid);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  animation:bob 2s ease-in-out infinite;
+}
+.scroll-hint svg{width:16px;height:16px;stroke:var(--mg4)}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ─── SECTIONS ─── */
+section{padding:7rem 8vw;position:relative;z-index:1}
+section:nth-child(even){
+  background-color:rgba(13,5,11,.95);
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22100%22%20viewBox%3D%220%200%20400%20100%22%3E%3Cpath%20d%3D%22M0%2050%20L55%2050%20Q70%2050%2075%2044%20Q80%2038%2085%2044%20Q90%2050%20105%2050%20L165%2050%20L185%2050%20L192%2048%20L198%2050%20L200%2012%20L202%2088%20L208%2035%20L214%2050%20L235%2050%20L295%2050%20Q310%2050%20315%2044%20Q320%2038%20325%2044%20Q330%2050%20345%2050%20L400%2050%22%20fill%3D%22none%22%20stroke%3D%22rgba(0%2C0%2C0%2C0.3)%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat:repeat;background-size:400px 100px;
+}
+#about{background:var(--blk)}
+.sec-head{margin-bottom:3.5rem}
+.sec-label{
+  font-size:.68rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--mg3);margin-bottom:.6rem;
+  display:flex;align-items:center;gap:.7rem;
+}
+.sec-label{display:none}
+.sec-label::before{content:'';width:28px;height:1px;background:linear-gradient(90deg,var(--mg),transparent)}
+.sec-title{
+  font-family:var(--disp);font-size:clamp(2.2rem,3.8vw,3.5rem);
+  font-weight:400;color:var(--wh);font-style:italic;
+}
+
+/* ─── ABOUT ─── */
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:start}
+.about-text p{font-size:1.02rem;line-height:1.85;color:var(--mid);margin-bottom:1.2rem;font-weight:300}
+.about-text strong{color:var(--ofw);font-weight:500}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.metrics .metric:last-child:nth-child(odd){
+  grid-column:1 / -1;
+  width:calc(50% - .6rem);
+  justify-self:center;
+}
+.metric{
+  padding:1.8rem 1.4rem;border:1px solid var(--dk2);
+  position:relative;overflow:hidden;
+  transition:border-color .4s ease,transform .4s ease,box-shadow .4s ease;
+  border-radius:6px;
+}
+.metric:hover{border-color:var(--mg);transform:translateY(-2px);box-shadow:0 8px 24px rgba(194,24,91,.08)}
+.metric::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--mg),var(--mg4));opacity:0;transition:opacity .3s}
+.metric:hover::before{opacity:1}
+.metric-val{font-family:var(--disp);font-size:2rem;color:var(--mg3);margin-bottom:.25rem;font-style:italic}
+.metric-lbl{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);font-weight:500}
+
+/* ─── SKILLS ─── */
+.skills-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.sk{
+  padding:2rem;background:linear-gradient(135deg,var(--dk) 0%,var(--char) 100%);
+  border:1px solid var(--dk2);position:relative;overflow:hidden;
+  transition:border-color .4s ease,transform .4s ease,box-shadow .4s ease;
+  border-radius:6px;
+}
+.sk:hover{border-color:var(--mg);transform:translateY(-3px);box-shadow:0 12px 32px rgba(194,24,91,.1)}
+.sk::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--pkd),var(--mg3),var(--mg5));
+  opacity:0;transition:opacity .3s;
+}
+.sk:hover::after{opacity:1}
+.sk-letter{
+  width:3.1rem;height:3.1rem;
+  color:var(--mg);opacity:.45;margin-bottom:.8rem;
+}
+.sk-letter svg{width:100%;height:100%}
+.sk h3{font-size:.95rem;font-weight:600;letter-spacing:.08em;color:var(--wh);margin-bottom:.6rem}
+.sk p{font-size:.9rem;line-height:1.7;color:var(--mid);font-weight:300;margin-bottom:.9rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tags span{
+  font-size:.62rem;padding:.22rem .55rem;
+  border:1px solid rgba(194,24,91,.25);color:var(--mg4);
+  letter-spacing:.08em;text-transform:uppercase;font-weight:500;
+  transition:all .25s;border-radius:3px;
+}
+.tags span:hover{background:rgba(194,24,91,.1);border-color:var(--mg3)}
+
+/* ─── PROJECTS ─── */
+.proj-list{display:flex;flex-direction:column;gap:0}
+.proj-item{
+  display:grid;grid-template-columns:160px 1fr;gap:2.5rem;
+  padding:2.2rem 0;border-bottom:1px solid var(--dk2);
+  transition:transform .3s,border-color .3s;align-items:start;
+}
+.proj-item:hover{border-bottom-color:var(--mg)}
+.proj-item:last-child{border-bottom:none}
+.proj-date{
+  font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--mg3);font-weight:500;padding-top:.2rem;
+}
+.proj-body h3{
+  font-family:var(--disp);font-size:1.55rem;font-weight:400;
+  color:var(--wh);margin-bottom:.6rem;font-style:italic;
+}
+.proj-body p{font-size:.95rem;line-height:1.75;color:var(--mid);font-weight:300;margin-bottom:.3rem}
+
+/* ─── EXPERIENCE ─── */
+.exp-item{
+  display:grid;grid-template-columns:170px 1fr;gap:2.5rem;
+  padding:2rem 0;border-bottom:1px solid var(--dk2);
+  transition:transform .3s,border-color .3s;
+}
+.exp-item:hover{border-bottom-color:var(--mg)}
+.exp-item:last-child{border-bottom:none}
+.exp-when{font-size:.72rem;color:var(--mg3);letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding-top:.15rem}
+.exp-when .eloc{display:block;color:var(--mid);margin-top:.2rem;text-transform:none;letter-spacing:.02em;font-weight:300}
+.exp-body h3{font-size:1.1rem;font-weight:500;color:var(--wh);margin-bottom:.15rem;letter-spacing:.02em}
+.exp-body .eorg{font-size:.86rem;color:var(--mg4);margin-bottom:.6rem;font-weight:400}
+.exp-body p{font-size:.92rem;line-height:1.75;color:var(--mid);font-weight:300;margin-bottom:.3rem}
+
+/* ─── CONTACT ─── */
+#contact{text-align:center}
+#contact .sec-label{justify-content:center}
+#contact .sec-label::before{display:none}
+.ct-msg{font-size:1.05rem;color:var(--mid);max-width:460px;margin:0 auto 2.5rem;line-height:1.8;font-weight:300}
+.ct-btns{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap}
+.ct-btn{
+  display:flex;align-items:center;gap:.5rem;
+  text-decoration:none;color:var(--lt);font-size:.86rem;font-weight:400;
+  padding:.7rem 1.4rem;border:1px solid var(--dk2);letter-spacing:.04em;
+  transition:all .35s ease;border-radius:5px;
+}
+.ct-btn:hover{border-color:var(--mg);color:var(--mg3);transform:translateY(-2px);box-shadow:0 6px 20px rgba(194,24,91,.1)}
+.ct-btn svg{width:14px;height:14px}
+
+/* ─── FOOTER ─── */
+footer{
+  padding:1.5rem 8vw;border-top:1px solid var(--dk2);
+  display:flex;justify-content:center;align-items:center;
+  font-size:.72rem;color:var(--mid);font-weight:300;letter-spacing:.04em;
+  position:relative;z-index:1;
+}
+footer .heart{color:var(--mg)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .wheel-wrap{width:380px;height:380px}
+  .wheel-photo{width:190px;height:190px}
+  .nav-item{font-size:.6rem;letter-spacing:.15em}
+  .wheel-name{bottom:-145px;gap:.7rem}
+  .wheel-name h1{font-size:2rem}
+  .wheel-name p{letter-spacing:.34em}
+  .about-grid{grid-template-columns:1fr}
+  .skills-row{grid-template-columns:1fr}
+  .proj-item,.exp-item{grid-template-columns:1fr;gap:.4rem}
+  section{padding:4.5rem 5vw}
+}
+@media(max-width:550px){
+  .wheel-wrap{width:310px;height:310px}
+  .wheel-photo{width:150px;height:150px}
+  .wheel-name{bottom:-125px;gap:.55rem}
+  .wheel-name p{font-size:.62rem;letter-spacing:.24em}
+  .metrics{grid-template-columns:1fr}
+  .ct-btns{flex-direction:column;align-items:center}
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeScale{from{opacity:0;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.wheel-photo{animation:fadeScale .8s ease-out both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.nav-item{animation:fadeIn .6s ease-out both}
+.nav-item:nth-of-type(1){animation-delay:.3s}
+.nav-item:nth-of-type(2){animation-delay:.4s}
+.nav-item:nth-of-type(3){animation-delay:.5s}
+.nav-item:nth-of-type(4){animation-delay:.6s}
+.nav-item:nth-of-type(5){animation-delay:.7s}
+.nav-item:nth-of-type(6){animation-delay:.8s}
+.wheel-name{animation:fadeIn .7s ease-out .9s both}
+
+/* ─── POLISH: scroll-reveal ─── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.25s}
+
+/* ─── POLISH: section title underline accent ─── */
+.sec-title{position:relative;display:inline-block;padding-bottom:.4rem}
+.sec-title::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1px;
+  background:linear-gradient(90deg,var(--mg3),transparent);
+  transition:width .8s ease .2s;
+}
+.sec-head.visible .sec-title::after{width:60%}
+
+/* ─── POLISH: metric top bar radius ─── */
+.metric::before{border-radius:6px 6px 0 0}
+
+/* ─── POLISH: skill card top bar radius ─── */
+.sk::after{border-radius:6px 6px 0 0}
+
+/* ─── POLISH: project items subtle left border on hover ─── */
+.proj-item{transition:border-color .35s ease}
+.proj-item:hover{border-left:2px solid var(--mg)}
+
+/* ─── POLISH: experience items subtle left border on hover ─── */
+.exp-item{transition:border-color .35s ease}
+.exp-item:hover{border-left:2px solid var(--mg)}
+
+/* ─── POLISH: nav dot glow on hover ─── */
+.nav-item:hover{
+  color:var(--wh);
+  text-shadow:0 0 20px rgba(233,30,128,.5);
+  transform:var(--nav-t) scale(1.08);
+  filter:drop-shadow(0 0 6px rgba(233,30,128,.3));
+}
+
+/* ─── POLISH: smooth wheel ring pulse ─── */
+@keyframes ringPulse{0%,100%{opacity:.2}50%{opacity:.35}}
+.wheel-ring{animation:ringPulse 4s ease-in-out infinite}
+
+/* ─── POLISH: footer hover ─── */
+footer{transition:border-color .3s ease}
+footer:hover{border-color:var(--mg)}
+</style>
+</head>
+<body>
+<div class="site-art" aria-hidden="true">
+  <img src="./healthcare-and-medical-design.webp" alt="">
+</div>
+
+<!-- ═══ LANDING WITH WHEEL NAV ═══ -->
+<section class="landing">
+  <div class="wheel-wrap">
+    <div class="orbit"></div>
+    <div class="wheel-ring"></div>
+
+    <svg class="wheel-lines" viewBox="-4 -4 528 528">
+      <!-- Lines from outer circumference to inner circle edge (exact geometry) -->
+      <line x1="260" y1="0" x2="260" y2="130"/>
+      <line x1="485.17" y1="130" x2="372.58" y2="195"/>
+      <line x1="485.17" y1="390" x2="372.58" y2="325"/>
+      <line x1="260" y1="520" x2="260" y2="390"/>
+      <line x1="34.83" y1="390" x2="147.42" y2="325"/>
+      <line x1="34.83" y1="130" x2="147.42" y2="195"/>
+      <!-- Dots sitting exactly on outer circumference -->
+      <circle cx="260" cy="0" r="3"/>
+      <circle cx="485.17" cy="130" r="3"/>
+      <circle cx="485.17" cy="390" r="3"/>
+      <circle cx="260" cy="520" r="3"/>
+      <circle cx="34.83" cy="390" r="3"/>
+      <circle cx="34.83" cy="130" r="3"/>
+    </svg>
+
+    <a href="#about" class="nav-item">About</a>
+    <a href="#skills" class="nav-item">Skills</a>
+    <a href="#projects" class="nav-item">Projects</a>
+    <a href="#experience" class="nav-item">Experience</a>
+    <a href="#contact" class="nav-item">Contact</a>
+    <a href="#activities" class="nav-item">Activities</a>
+
+    <div class="wheel-photo">
+      <img src="data:image/jpeg;base64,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" alt="Andrea Hassard-Escajeda">
+    </div>
+
+    <div class="wheel-name">
+      <h1>Andrea <span>Hassard-Escajeda</span></h1>
+      <p>Biomedical Engineer in the Making</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="sec-head reveal">
+    <div class="sec-label">01 / About</div>
+    <h2 class="sec-title">Driven to build what matters...</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal reveal-delay-1">
+      <p>Hey! I'm Andrea, a junior <strong>Biomedical Engineering</strong> student at Arizona State University. I fell in love with this field the first time I saw raw biosignal data come through on a screen that I wired up myself. My focus is <strong>biomedical devices</strong>, and what drives me is the engineering itself: designing circuits, conditioning signals, prototyping hardware, writing filtering pipelines, and iterating until something actually works the way it should.</p>
+      <p>I'm the type of person who learns best by building. I've designed custom EMG acquisition boards and debugged them until I got clean muscle activation data. I've written Python pipelines that pull a readable QRS complex out of noisy ECG signals. I've modeled prosthetic components in SolidWorks and tested them for fit and function at half scale. I genuinely enjoy the process of solving hard technical problems, and I always want to go deeper.</p>
+      <p>But what makes this work feel meaningful to me is knowing who it's for. I've sat across from diabetic neuropathy patients and listened to what their daily life actually looks like. I've delivered prosthetic files to community partners in Qatar for a four-year-old child. The technical challenge is what pulls me in, but the human impact is what keeps me going. I'm bilingual, I'm a <strong>Distinguished Member of the Society of Women Engineers</strong>, and I'm looking for an internship where I can bring both that engineering hunger and that care for people to a team doing real work. I'd love to connect!</p>
+    </div>
+    <div class="metrics reveal reveal-delay-2">
+      <div class="metric"><div class="metric-val">B.S.E.</div><div class="metric-lbl">Graduating May 2027</div></div>
+      <div class="metric"><div class="metric-val">25+</div><div class="metric-lbl">User Interviews</div></div>
+      <div class="metric"><div class="metric-val">SWE</div><div class="metric-lbl">Distinguished Member</div></div>
+      <div class="metric"><div class="metric-val">ES / EN</div><div class="metric-lbl">Seal of Biliteracy</div></div>
+      <div class="metric"><div class="metric-val">4+</div><div class="metric-lbl">Engineering Projects</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills">
+  <div class="sec-head reveal">
+    <div class="sec-label">02 / Expertise</div>
+    <h2 class="sec-title">What I bring to the bench...</h2>
+  </div>
+  <div class="skills-row reveal reveal-delay-1">
+    <div class="sk">
+      <div class="sk-letter"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="20" height="20" rx="2"/><line x1="20" y1="14" x2="20" y2="8"/><line x1="28" y1="14" x2="28" y2="8"/><line x1="20" y1="40" x2="20" y2="34"/><line x1="28" y1="40" x2="28" y2="34"/><line x1="14" y1="20" x2="8" y2="20"/><line x1="14" y1="28" x2="8" y2="28"/><line x1="40" y1="20" x2="34" y2="20"/><line x1="40" y1="28" x2="34" y2="28"/><circle cx="24" cy="24" r="4"/></svg></div>
+      <h3>Hardware & Instrumentation</h3>
+      <p>I love getting hands-on. I've soldered, scoped, and debugged my way through real circuits, not just simulations. There's something really satisfying about building something from components and watching it actually work.</p>
+      <div class="tags"><span>Arduino</span><span>NI myDAQ</span><span>Oscilloscope</span><span>Multimeter</span><span>Soldering</span></div>
+    </div>
+    <div class="sk">
+      <div class="sk-letter"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 8 24 16 30"/><polyline points="32 18 40 24 32 30"/><line x1="27" y1="14" x2="21" y2="34"/></svg></div>
+      <h3>Software & Analysis</h3>
+      <p>Whether it's filtering biosignals in Python, modeling a device in SolidWorks, or running stress simulations in ANSYS, I like digging into the tools until I really understand what's going on. I'm always curious to learn the next one.</p>
+      <div class="tags"><span>LabVIEW</span><span>MATLAB</span><span>SolidWorks</span><span>ANSYS</span><span>LTSpice</span><span>Python</span></div>
+    </div>
+    <div class="sk">
+      <div class="sk-letter"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24 L12 24 L16 18 L20 30 L24 10 L28 38 L32 20 L36 24 L44 24"/><circle cx="24" cy="24" r="18" opacity="0.25"/></svg></div>
+      <h3>Biosignal & Devices</h3>
+      <p>ECG waveforms, EMG muscle signals, filtering, threshold detection. I've done the full pipeline from placing electrodes to seeing clean data on screen, and honestly? This is the stuff that gets me most excited to come to the lab.</p>
+      <div class="tags"><span>ECG</span><span>EMG</span><span>AD8232</span><span>3D Printing</span><span>Laser Cutting</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects">
+  <div class="sec-head reveal">
+    <div class="sec-label">03 / Projects</div>
+    <h2 class="sec-title">Built, tested, iterated...</h2>
+  </div>
+  <div class="proj-list reveal reveal-delay-1">
+    <div class="proj-item">
+      <div class="proj-date">Jan 2025<br>to Present</div>
+      <div class="proj-body">
+        <h3>EMG Posture & Muscle Monitor</h3>
+        <p>Built and tested a wearable EMG-based posture monitoring prototype using LabVIEW, NI myDAQ, Arduino, and custom circuit boards to capture and analyze muscle activation signals in real time. The project involved designing a complete data acquisition pipeline from electrode placement through signal visualization, with the goal of helping users identify and correct poor posture habits before they lead to chronic issues.</p>
+        <p>Designed signal conditioning circuitry for surface EMG electrodes, including amplification, rectification, and filtering stages to isolate meaningful muscle activation data from noise. Implemented threshold-based alerts in LabVIEW that trigger visual and audio warnings when sustained poor posture is detected, and iteratively tested the system across multiple subjects to calibrate sensitivity and reduce false positives.</p>
+        <div class="tags" style="margin-top:.8rem"><span>LabVIEW</span><span>NI myDAQ</span><span>Arduino</span><span>EMG</span><span>Signal Conditioning</span></div>
+      </div>
+    </div>
+    <div class="proj-item">
+      <div class="proj-date">Apr 2026<br>to Present</div>
+      <div class="proj-body">
+        <h3>ECG Signal Acquisition & Filtering</h3>
+        <p>Designed and built an ECG acquisition circuit using an AD8232 single-lead heart rate monitor module and Arduino to capture cardiac electrical signals from surface electrodes placed on the body. The system reads raw analog signals from the AD8232, digitizes them through the Arduino's ADC, and streams the data to a computer for further processing and visualization.</p>
+        <p>Developed a Python-based signal processing pipeline applying a bandpass filter (0.5 to 40 Hz) to isolate the cardiac frequency range, along with a 60 Hz notch filter to eliminate powerline interference. The resulting clean ECG waveforms clearly show P-wave, QRS complex, and T-wave morphology. Documented the full workflow from hardware assembly to software implementation, creating a reproducible reference for future biosignal projects.</p>
+        <div class="tags" style="margin-top:.8rem"><span>AD8232</span><span>Arduino</span><span>Python</span><span>ECG</span><span>DSP</span></div>
+      </div>
+    </div>
+    <div class="proj-item">
+      <div class="proj-date">Jan 2026<br>to Present</div>
+      <div class="proj-body">
+        <h3>MagSole: Diabetic Ulcer Prevention</h3>
+        <p>Conducted 25 in-depth user interviews with diabetic neuropathy patients to understand their daily challenges, pain points, and unmet needs around foot care. Synthesized qualitative findings into actionable design requirements and user personas that guided the team's concept development and feature prioritization throughout the project lifecycle.</p>
+        <p>Collaborated in a team of 6 to develop a conceptual orthopedic insole featuring pressure offloading zones and embedded sensors capable of detecting abnormal pressure distribution in real time. The design aims to alert users before tissue damage occurs, reducing the risk of diabetic foot ulcers that can lead to serious complications. Contributed to iterative prototyping, stakeholder presentations, and design reviews while balancing technical feasibility with patient comfort and accessibility.</p>
+        <div class="tags" style="margin-top:.8rem"><span>User Research</span><span>Medical Devices</span><span>Sensors</span><span>Prototyping</span></div>
+      </div>
+    </div>
+    <div class="proj-item">
+      <div class="proj-date">Jan to May<br>2025</div>
+      <div class="proj-body">
+        <h3>Prosthetic Arm for Child in Qatar</h3>
+        <p>Resized existing open-source CAD models by 50% from standard adult dimensions to accurately fit a 4-year-old child's frame, carefully adjusting joint clearances, grip geometry, and structural reinforcement to maintain functionality at the smaller scale. Conducted physical testing on the weighted prosthetic to evaluate fit, range of motion, and comfort, iterating on the design based on test results.</p>
+        <p>Partnered with eNABLE, a global network of volunteers who use 3D printing to provide prosthetic devices to those in need. Prepared and delivered final optimized solution files and assembly documentation to community partners in Qatar, ensuring they had everything needed for local production and fitting. This project deepened my understanding of human-centered design and the real-world impact that accessible engineering solutions can have on a child's quality of life.</p>
+        <div class="tags" style="margin-top:.8rem"><span>SolidWorks</span><span>3D Printing</span><span>Prosthetics</span><span>eNABLE</span><span>EPICS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience">
+  <div class="sec-head reveal">
+    <div class="sec-label">04 / Experience</div>
+    <h2 class="sec-title">Where I've shown up...</h2>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-when">Jul 2025 to Present<span class="eloc">Tempe, AZ</span></div>
+    <div class="exp-body">
+      <h3>Building Manager</h3>
+      <div class="eorg">Arizona State University, Memorial Union · 20 hrs/wk</div>
+      <p>Oversee operations for the entire Memorial Union building, supporting smooth daily function across spaces with hundreds to thousands of students and visitors in foot traffic. Troubleshoot and maintain audio-visual systems across 25 meeting rooms and ballrooms, diagnosing issues ranging from display connectivity to audio routing in order to maintain 99.9% uptime for daily university events. Developed a systematic approach to rapidly identifying and resolving technical problems, often under time pressure with events about to begin.</p>
+      <p>Track and manage over $600,000 worth of AV inventory through organized check-in and check-out processes, ensuring equipment accountability and minimizing loss. Maintain detailed logs and coordinate with procurement when replacements or upgrades are needed.</p>
+      <p>Lead a team of 4 to 6 student assistants to execute event setups and teardowns serving over 50,000 students, faculty, and visitors each semester. Responsible for scheduling shifts, delegating tasks, training new hires on equipment operation, and ensuring every event runs smoothly from a technical standpoint.</p>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-when">Jul 2024 to Present<span class="eloc">Laveen, AZ</span></div>
+    <div class="exp-body">
+      <h3>Caregiver</h3>
+      <div class="eorg">ABCare · 10 hrs/wk</div>
+      <p>Administer medications on a consistent biweekly schedule while closely monitoring patient health changes and maintaining accurate, up-to-date records. Communicate observations and any concerns to supervising healthcare professionals to ensure continuity of care and timely intervention when needed.</p>
+      <p>Provide compassionate personal assistance with daily living activities, building trust and rapport with patients and their families. This role has strengthened my understanding of patient-centered care, attention to detail in health monitoring, and the importance of empathy and reliability in any healthcare-related setting.</p>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-when">Jun 2025<span class="eloc">Tempe, AZ</span></div>
+    <div class="exp-body">
+      <h3>EPICS Summer Counselor</h3>
+      <div class="eorg">Arizona State University · 40 hrs/wk</div>
+      <p>Taught Arduino programming, laboratory safety protocols, and hands-on hardware operation including laser cutting and 3D printing to high school students ages 15 to 18. Developed lesson plans that broke down complex engineering concepts into accessible, engaging activities that kept students motivated and curious throughout the program.</p>
+      <p>Guided students through the full design cycle from brainstorming and prototyping to testing and presentation, helping them build confidence in technical skills and teamwork. Supervised lab sessions to ensure safe equipment use and provided one-on-one mentoring to students who needed additional support.</p>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-when">Jun 2025<span class="eloc">Tempe, AZ</span></div>
+    <div class="exp-body">
+      <h3>NSTI Summer Counselor</h3>
+      <div class="eorg">National Summer Transportation Institute</div>
+      <p>Mentored 10 high school students through an intensive program focused on transportation engineering, coordinating site visits to local infrastructure projects and research facilities to give students real-world exposure to the field. Facilitated daily coding activities, group discussions, and student presentations, fostering a collaborative learning environment.</p>
+      <p>Served as a role model and point of contact for students throughout the program, helping them navigate challenges and stay engaged. Provided feedback on their final presentations and helped them articulate what they learned, reinforcing both their technical knowledge and communication skills.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ACTIVITIES ═══ -->
+<section id="activities">
+  <div class="sec-head reveal">
+    <div class="sec-label">05 / Leadership</div>
+    <h2 class="sec-title">More than coursework...</h2>
+  </div>
+  <div class="exp-item">
+    <div class="exp-when">Jan 2026 to Present</div>
+    <div class="exp-body">
+      <h3>Distinguished Member</h3>
+      <div class="eorg">Society of Women Engineers (SWE)</div>
+      <p>Volunteered for Gear Day, teaching K through 12 students about engineering through hands-on activities including kaleidoscope building and rocket launches. Helped organize event logistics and worked directly with young students to spark their interest in STEM fields, especially among underrepresented groups in engineering.</p>
+      <p>Awarded "Distinguished Member" status in recognition of sustained leadership, active involvement in chapter events, and consistent efforts to advocate for women in engineering. Participate in professional development workshops, networking events, and community outreach initiatives organized by the SWE chapter at ASU.</p>
+    </div>
+  </div>
+  <div class="exp-item" style="border-bottom:none">
+    <div class="exp-when">2018 to 2019</div>
+    <div class="exp-body">
+      <h3>Award Winner: Most Improved Player</h3>
+      <div class="eorg">Tempe High Girls JV Tennis</div>
+      <p>Competed on the Tempe High School Girls JV Tennis team and was recognized with the Most Improved Player award for demonstrating consistent dedication, a strong work ethic, and measurable growth in skill and performance over the course of the season.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="sec-head reveal">
+    <div class="sec-label">06 / Contact</div>
+    <h2 class="sec-title">I'd love to hear from you...</h2>
+  </div>
+  <p class="ct-msg reveal reveal-delay-1">I'm looking for a summer internship in medical devices, prosthetics, clinical engineering, or quality engineering. I bring a lot of energy, genuine curiosity, and a real commitment to patient-centered design. If your team is working on something meaningful and could use someone who's excited to learn and contribute, I would love to hear from you. Let's talk!</p>
+  <div class="ct-btns">
+    <a href="/cdn-cgi/l/email-protection#e98881889a9a889bd8a9889a9cc78c8d9c" class="ct-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <span class="__cf_email__" data-cfemail="5a3b323b29293b286b1a3b292f743f3e2f">[email&#160;protected]</span>
+    </a>
+    <a href="https://www.linkedin.com/in/andreahassard" target="_blank" class="ct-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2026 Andrea Hassard-Escajeda</span>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(() => {
+  function showStartupGreeting() {
+    const sessionKey = "andreaIntroShown";
+    try {
+      if (sessionStorage.getItem(sessionKey) === "1") return;
+      sessionStorage.setItem(sessionKey, "1");
+    } catch (e) {
+      // If sessionStorage is unavailable, continue gracefully.
+    }
+
+    const storageKey = "andreaGreetingIndex";
+    let greetingIndex = 0;
+    try {
+      greetingIndex = Number(localStorage.getItem(storageKey) || "0");
+      localStorage.setItem(storageKey, String(greetingIndex + 1));
+    } catch (e) {
+      greetingIndex = Date.now() % 2;
+    }
+
+    const greetingText = greetingIndex % 2 === 0 ? "Hi there!" : "Hola!";
+    const overlay = document.createElement("div");
+    overlay.className = "startup-greeting";
+    const greetingEl = document.createElement("span");
+    greetingEl.textContent = "";
+    overlay.appendChild(greetingEl);
+    document.body.appendChild(overlay);
+
+    const typingSpeedMs = 70;
+    let typedChars = 0;
+    const typeInterval = window.setInterval(() => {
+      typedChars += 1;
+      greetingEl.textContent = greetingText.slice(0, typedChars);
+      if (typedChars >= greetingText.length) {
+        window.clearInterval(typeInterval);
+        greetingEl.classList.add("done");
+      }
+    }, typingSpeedMs);
+
+    const typingDurationMs = (greetingText.length * typingSpeedMs) + 80;
+    const holdAfterTypingMs = 650;
+    window.setTimeout(() => {
+      overlay.classList.add("fade-out");
+      window.setTimeout(() => {
+        overlay.remove();
+      }, 620);
+    }, typingDurationMs + holdAfterTypingMs);
+  }
+
+  showStartupGreeting();
+
+  const translations = {
+    en: {
+      title: "Andrea Hassard-Escajeda | Biomedical Engineering Student",
+      nav: ["About", "Skills", "Projects", "Experience", "Contact", "Activities"],
+      subtitle: "Biomedical Engineer in the Making",
+      scroll: "Scroll",
+      secLabels: ["01 / About", "02 / Expertise", "03 / Projects", "04 / Experience", "05 / Leadership", "06 / Contact"],
+      secTitles: ["Driven to build what matters...", "What I bring to the bench...", "Built, tested, iterated...", "Where I've shown up...", "More than coursework...", "I'd love to hear from you..."],
+      about: [
+        "Hey! I'm Andrea, a junior <strong>Biomedical Engineering</strong> student at Arizona State University. I fell in love with this field the first time I saw raw biosignal data come through on a screen that I wired up myself. My focus is <strong>biomedical devices</strong>, and what drives me is the engineering itself: designing circuits, conditioning signals, prototyping hardware, writing filtering pipelines, and iterating until something actually works the way it should.",
+        "I'm the type of person who learns best by building. I've designed custom EMG acquisition boards and debugged them until I got clean muscle activation data. I've written Python pipelines that pull a readable QRS complex out of noisy ECG signals. I've modeled prosthetic components in SolidWorks and tested them for fit and function at half scale. I genuinely enjoy the process of solving hard technical problems, and I always want to go deeper.",
+        "But what makes this work feel meaningful to me is knowing who it's for. I've sat across from diabetic neuropathy patients and listened to what their daily life actually looks like. I've delivered prosthetic files to community partners in Qatar for a four-year-old child. The technical challenge is what pulls me in, but the human impact is what keeps me going. I'm bilingual, I'm a <strong>Distinguished Member of the Society of Women Engineers</strong>, and I'm looking for an internship where I can bring both that engineering hunger and that care for people to a team doing real work. I'd love to connect!"
+      ],
+      metricLabels: ["Graduating May 2027", "User Interviews", "Distinguished Member", "Seal of Biliteracy", "Engineering Projects"],
+      skills: [
+        {
+          h3: "Hardware & Instrumentation",
+          p: "I love getting hands-on. I've soldered, scoped, and debugged my way through real circuits, not just simulations. There's something really satisfying about building something from components and watching it actually work."
+        },
+        {
+          h3: "Software & Analysis",
+          p: "Whether it's filtering biosignals in Python, modeling a device in SolidWorks, or running stress simulations in ANSYS, I like digging into the tools until I really understand what's going on. I'm always curious to learn the next one."
+        },
+        {
+          h3: "Biosignal & Devices",
+          p: "ECG waveforms, EMG muscle signals, filtering, threshold detection. I've done the full pipeline from placing electrodes to seeing clean data on screen, and honestly? This is the stuff that gets me most excited to come to the lab."
+        }
+      ],
+      projectDates: ["Jan 2025<br>to Present", "Apr 2026<br>to Present", "Jan 2026<br>to Present", "Jan to May<br>2025"],
+      projects: [
+        {
+          h3: "EMG Posture & Muscle Monitor",
+          p1: "Built and tested a wearable EMG-based posture monitoring prototype using LabVIEW, NI myDAQ, Arduino, and custom circuit boards to capture and analyze muscle activation signals in real time. The project involved designing a complete data acquisition pipeline from electrode placement through signal visualization, with the goal of helping users identify and correct poor posture habits before they lead to chronic issues.",
+          p2: "Designed signal conditioning circuitry for surface EMG electrodes, including amplification, rectification, and filtering stages to isolate meaningful muscle activation data from noise. Implemented threshold-based alerts in LabVIEW that trigger visual and audio warnings when sustained poor posture is detected, and iteratively tested the system across multiple subjects to calibrate sensitivity and reduce false positives."
+        },
+        {
+          h3: "ECG Signal Acquisition & Filtering",
+          p1: "Designed and built an ECG acquisition circuit using an AD8232 single-lead heart rate monitor module and Arduino to capture cardiac electrical signals from surface electrodes placed on the body. The system reads raw analog signals from the AD8232, digitizes them through the Arduino's ADC, and streams the data to a computer for further processing and visualization.",
+          p2: "Developed a Python-based signal processing pipeline applying a bandpass filter (0.5 to 40 Hz) to isolate the cardiac frequency range, along with a 60 Hz notch filter to eliminate powerline interference. The resulting clean ECG waveforms clearly show P-wave, QRS complex, and T-wave morphology. Documented the full workflow from hardware assembly to software implementation, creating a reproducible reference for future biosignal projects."
+        },
+        {
+          h3: "MagSole: Diabetic Ulcer Prevention",
+          p1: "Conducted 25 in-depth user interviews with diabetic neuropathy patients to understand their daily challenges, pain points, and unmet needs around foot care. Synthesized qualitative findings into actionable design requirements and user personas that guided the team's concept development and feature prioritization throughout the project lifecycle.",
+          p2: "Collaborated in a team of 6 to develop a conceptual orthopedic insole featuring pressure offloading zones and embedded sensors capable of detecting abnormal pressure distribution in real time. The design aims to alert users before tissue damage occurs, reducing the risk of diabetic foot ulcers that can lead to serious complications. Contributed to iterative prototyping, stakeholder presentations, and design reviews while balancing technical feasibility with patient comfort and accessibility."
+        },
+        {
+          h3: "Prosthetic Arm for Child in Qatar",
+          p1: "Resized existing open-source CAD models by 50% from standard adult dimensions to accurately fit a 4-year-old child's frame, carefully adjusting joint clearances, grip geometry, and structural reinforcement to maintain functionality at the smaller scale. Conducted physical testing on the weighted prosthetic to evaluate fit, range of motion, and comfort, iterating on the design based on test results.",
+          p2: "Partnered with eNABLE, a global network of volunteers who use 3D printing to provide prosthetic devices to those in need. Prepared and delivered final optimized solution files and assembly documentation to community partners in Qatar, ensuring they had everything needed for local production and fitting. This project deepened my understanding of human-centered design and the real-world impact that accessible engineering solutions can have on a child's quality of life."
+        }
+      ],
+      expDates: ["Jul 2025 to Present", "Jul 2024 to Present", "Jun 2025", "Jun 2025"],
+      expOrgs: [
+        "Arizona State University, Memorial Union · 20 hrs/wk",
+        "ABCare · 10 hrs/wk",
+        "Arizona State University · 40 hrs/wk",
+        "National Summer Transportation Institute"
+      ],
+      expTexts: [
+        [
+          "Troubleshoot and maintain audio-visual systems across 25 meeting rooms and ballrooms, diagnosing issues ranging from display connectivity to audio routing in order to maintain 99.9% uptime for daily university events. Developed a systematic approach to rapidly identifying and resolving technical problems, often under time pressure with events about to begin.",
+          "Track and manage over $600,000 worth of AV inventory through organized check-in and check-out processes, ensuring equipment accountability and minimizing loss. Maintain detailed logs and coordinate with procurement when replacements or upgrades are needed.",
+          "Lead a team of 4 to 6 student assistants to execute event setups and teardowns serving over 50,000 students, faculty, and visitors each semester. Responsible for scheduling shifts, delegating tasks, training new hires on equipment operation, and ensuring every event runs smoothly from a technical standpoint."
+        ],
+        [
+          "Administer medications on a consistent biweekly schedule while closely monitoring patient health changes and maintaining accurate, up-to-date records. Communicate observations and any concerns to supervising healthcare professionals to ensure continuity of care and timely intervention when needed.",
+          "Provide compassionate personal assistance with daily living activities, building trust and rapport with patients and their families. This role has strengthened my understanding of patient-centered care, attention to detail in health monitoring, and the importance of empathy and reliability in any healthcare-related setting."
+        ],
+        [
+          "Taught Arduino programming, laboratory safety protocols, and hands-on hardware operation including laser cutting and 3D printing to high school students ages 15 to 18. Developed lesson plans that broke down complex engineering concepts into accessible, engaging activities that kept students motivated and curious throughout the program.",
+          "Guided students through the full design cycle from brainstorming and prototyping to testing and presentation, helping them build confidence in technical skills and teamwork. Supervised lab sessions to ensure safe equipment use and provided one-on-one mentoring to students who needed additional support."
+        ],
+        [
+          "Mentored 10 high school students through an intensive program focused on transportation engineering, coordinating site visits to local infrastructure projects and research facilities to give students real-world exposure to the field. Facilitated daily coding activities, group discussions, and student presentations, fostering a collaborative learning environment.",
+          "Served as a role model and point of contact for students throughout the program, helping them navigate challenges and stay engaged. Provided feedback on their final presentations and helped them articulate what they learned, reinforcing both their technical knowledge and communication skills."
+        ]
+      ],
+      activitiesDates: ["Jan 2026 to Present", "2018 to 2019"],
+      activitiesTitles: ["Distinguished Member", "Award Winner: Most Improved Player"],
+      activitiesOrgs: ["Society of Women Engineers (SWE)", "Tempe High Girls JV Tennis"],
+      activitiesTexts: [
+        [
+          "Volunteered for Gear Day, teaching K through 12 students about engineering through hands-on activities including kaleidoscope building and rocket launches. Helped organize event logistics and worked directly with young students to spark their interest in STEM fields, especially among underrepresented groups in engineering.",
+          "Awarded \"Distinguished Member\" status in recognition of sustained leadership, active involvement in chapter events, and consistent efforts to advocate for women in engineering. Participate in professional development workshops, networking events, and community outreach initiatives organized by the SWE chapter at ASU."
+        ],
+        [
+          "Competed on the Tempe High School Girls JV Tennis team and was recognized with the Most Improved Player award for demonstrating consistent dedication, a strong work ethic, and measurable growth in skill and performance over the course of the season."
+        ]
+      ],
+      contactMsg: "I'm looking for a summer internship in medical devices, prosthetics, clinical engineering, or quality engineering. I bring a lot of energy, genuine curiosity, and a real commitment to patient-centered design. If your team is working on something meaningful and could use someone who's excited to learn and contribute, I would love to hear from you. Let's talk!",
+      footer: ["© 2026 Andrea Hassard-Escajeda", "Made with ♥ in Tempe, AZ"],
+      photoHint: "Click to switch to Spanish"
+    },
+    es: {
+      title: "Andrea Hassard-Escajeda | Estudiante de Ingenieria Biomedica",
+      nav: ["Acerca", "Habilidades", "Proyectos", "Experiencia", "Contacto", "Actividades"],
+      subtitle: "Ingeniera Biomedica en Formacion",
+      scroll: "Desplazar",
+      secLabels: ["01 / Acerca", "02 / Experiencia Tecnica", "03 / Proyectos", "04 / Experiencia", "05 / Liderazgo", "06 / Contacto"],
+      secTitles: ["Comprometida con lo que importa...", "Lo que traigo a la mesa...", "Construido, probado, iterado...", "Donde he dado la cara...", "Mas que solo clases...", "Me encantaria saber de ti..."],
+      about: [
+        "Hola! Soy Andrea, estudiante de tercer ano de <strong>Ingenieria Biomedica</strong> en Arizona State University. Me enamore de este campo la primera vez que vi datos crudos de biosenales aparecer en una pantalla que yo misma habia cableado. Mi enfoque son los <strong>dispositivos biomedicos</strong>, y lo que me impulsa es la ingenieria en si: disenar circuitos, acondicionar senales, prototipar hardware, escribir pipelines de filtrado, e iterar hasta que algo realmente funcione como debe.",
+        "Soy de las personas que aprenden mejor construyendo. He disenado placas EMG personalizadas y las he depurado hasta obtener datos limpios de activacion muscular. He escrito pipelines en Python que extraen un complejo QRS legible de senales ECG ruidosas. He modelado componentes protesicos en SolidWorks y los he probado a media escala para ajuste y funcion. Disfruto genuinamente el proceso de resolver problemas tecnicos dificiles, y siempre quiero ir mas profundo.",
+        "Pero lo que hace que este trabajo se sienta significativo para mi es saber para quien es. Me he sentado frente a pacientes con neuropatia diabetica a escuchar como es realmente su dia a dia. He entregado archivos protesicos a socios comunitarios en Catar para un nino de cuatro anos. El reto tecnico es lo que me atrae, pero el impacto humano es lo que me mantiene. Soy bilingue, soy <strong>Miembro Distinguida de la Society of Women Engineers</strong>, y busco una pasantia donde pueda llevar tanto esa hambre ingenieril como ese cuidado por las personas a un equipo haciendo trabajo real. Me encantaria conectar!"
+      ],
+      metricLabels: ["Graduacion en mayo 2027", "Entrevistas a usuarios", "Miembro distinguida", "Sello de bilinguismo", "Proyectos de ingenieria"],
+      skills: [
+        {
+          h3: "Hardware e Instrumentacion",
+          p: "Me encanta lo practico. He soldado, medido y depurado circuitos reales, no solo simulaciones. Hay algo muy satisfactorio en construir algo desde los componentes y ver que realmente funciona."
+        },
+        {
+          h3: "Software y Analisis",
+          p: "Ya sea filtrando biosenales en Python, modelando un dispositivo en SolidWorks o corriendo simulaciones de esfuerzo en ANSYS, me gusta meterme a fondo en las herramientas hasta entender bien lo que esta pasando. Siempre tengo curiosidad por aprender la siguiente."
+        },
+        {
+          h3: "Biosenales y Dispositivos",
+          p: "Ondas ECG, senales musculares EMG, filtrado, deteccion por umbrales. He hecho el pipeline completo desde colocar electrodos hasta ver datos limpios en pantalla, y la verdad? Esto es lo que mas me emociona de ir al laboratorio."
+        }
+      ],
+      projectDates: ["Ene 2025<br>a la fecha", "Abr 2026<br>a la fecha", "Ene 2026<br>a la fecha", "Ene a May<br>2025"],
+      projects: [
+        {
+          h3: "Monitor de Postura y Musculo con EMG",
+          p1: "Disene y probe un prototipo wearable de monitoreo postural basado en EMG usando LabVIEW, NI myDAQ, Arduino y placas de circuito personalizadas para capturar y analizar activacion muscular en tiempo real. El proyecto incluyo el diseno de un flujo completo de adquisicion de datos desde la colocacion de electrodos hasta la visualizacion de senales, con el objetivo de ayudar a usuarios a corregir malos habitos posturales antes de que generen problemas cronicos.",
+          p2: "Disene circuiteria de acondicionamiento para electrodos EMG de superficie, incluyendo etapas de amplificacion, rectificacion y filtrado para aislar senales utiles del ruido. Implemente alertas por umbral en LabVIEW que activan avisos visuales y auditivos cuando se detecta mala postura sostenida, y realice pruebas iterativas con multiples usuarios para calibrar sensibilidad y reducir falsos positivos."
+        },
+        {
+          h3: "Adquisicion y Filtrado de Senal ECG",
+          p1: "Disene y construi un circuito de adquisicion de ECG utilizando un modulo AD8232 de una derivacion y Arduino para capturar senales electricas cardiacas desde electrodos de superficie en el cuerpo. El sistema lee senales analogicas crudas del AD8232, las digitaliza mediante el ADC de Arduino y transmite los datos a una computadora para su procesamiento y visualizacion.",
+          p2: "Desarrolle una canalizacion en Python aplicando filtro pasa banda (0.5 a 40 Hz) para aislar el rango cardiaco, junto con un filtro notch de 60 Hz para eliminar interferencia de red electrica. Las formas de onda limpias de ECG muestran con claridad la onda P, el complejo QRS y la onda T. Documente todo el flujo de trabajo desde el armado de hardware hasta la implementacion de software para crear una referencia reproducible en futuros proyectos de biosenales."
+        },
+        {
+          h3: "MagSole: Prevencion de Ulceras Diabeticas",
+          p1: "Realice 25 entrevistas profundas con pacientes con neuropatia diabetica para comprender retos diarios, puntos de dolor y necesidades no cubiertas en cuidado de pies. Sintetice hallazgos cualitativos en requisitos accionables de diseno y perfiles de usuario que guiaron el desarrollo del concepto y la priorizacion de funciones durante el ciclo del proyecto.",
+          p2: "Colabore en un equipo de 6 personas para desarrollar una plantilla ortopedica conceptual con zonas de descarga de presion y sensores embebidos capaces de detectar distribuciones anormales en tiempo real. El diseno busca alertar antes de dano tisular, reduciendo riesgo de ulceras diabeticas y complicaciones graves. Contribui a prototipado iterativo, presentaciones a interesados y revisiones de diseno, equilibrando viabilidad tecnica con comodidad y accesibilidad."
+        },
+        {
+          h3: "Brazo Protesico para Nino en Catar",
+          p1: "Redimensione modelos CAD de codigo abierto en 50% respecto a dimensiones estandar de adulto para ajustarlos con precision al cuerpo de un nino de 4 anos, ajustando holguras de articulaciones, geometria de agarre y refuerzos estructurales para mantener funcionalidad a menor escala. Realice pruebas fisicas del protesico con peso para evaluar ajuste, rango de movimiento y comodidad, iterando segun resultados.",
+          p2: "Colabore con eNABLE, una red global de voluntarios que usa impresion 3D para proveer protesis a personas que lo necesitan. Prepare y entregue archivos finales optimizados y documentacion de ensamble a socios comunitarios en Catar, asegurando que contaran con todo lo necesario para produccion y adaptacion local. Este proyecto fortalecio mi enfoque de diseno centrado en la persona y el impacto real de soluciones de ingenieria accesibles."
+        }
+      ],
+      expDates: ["Jul 2025 a la fecha", "Jul 2024 a la fecha", "Jun 2025", "Jun 2025"],
+      expOrgs: [
+        "Arizona State University, Memorial Union · 20 h/sem",
+        "ABCare · 10 h/sem",
+        "Arizona State University · 40 h/sem",
+        "National Summer Transportation Institute"
+      ],
+      expTexts: [
+        [
+          "Diagnostico y mantengo sistemas audiovisuales en 25 salas y salones, resolviendo problemas desde conectividad de pantallas hasta ruteo de audio para mantener 99.9% de disponibilidad en eventos universitarios diarios. Desarrolle un enfoque sistematico para identificar y resolver fallas rapidamente, muchas veces bajo presion de tiempo antes de iniciar eventos.",
+          "Gestiono inventario audiovisual superior a $600,000 mediante procesos organizados de entrada y salida, asegurando trazabilidad y minimizando perdidas. Mantengo registros detallados y coordino con compras cuando se requieren reemplazos o actualizaciones.",
+          "Lidero un equipo de 4 a 6 asistentes estudiantiles para montajes y desmontajes de eventos que atienden a mas de 50,000 estudiantes, docentes y visitantes por semestre. Me encargo de programacion de turnos, distribucion de tareas, capacitacion y garantia de ejecucion tecnica fluida."
+        ],
+        [
+          "Administro medicamentos con un calendario quincenal consistente, monitoreando cambios de salud y manteniendo registros precisos y actualizados. Comunico observaciones y alertas a personal de salud supervisor para asegurar continuidad de cuidados e intervencion oportuna.",
+          "Brindo apoyo compasivo en actividades diarias, construyendo confianza con pacientes y familias. Este rol reforzo mi enfoque de atencion centrada en la persona, la atencion al detalle en monitoreo clinico y la importancia de la empatia y confiabilidad en entornos de salud."
+        ],
+        [
+          "Enseñe programacion con Arduino, protocolos de seguridad de laboratorio y uso practico de hardware como corte laser e impresion 3D a estudiantes de preparatoria de 15 a 18 anos. Disene clases que tradujeron conceptos complejos de ingenieria en actividades accesibles y motivadoras.",
+          "Guie a estudiantes durante el ciclo completo de diseno, desde ideacion y prototipado hasta pruebas y presentacion, fortaleciendo su confianza tecnica y trabajo en equipo. Supervise sesiones de laboratorio para uso seguro de equipos y di mentoria individual cuando fue necesario."
+        ],
+        [
+          "Motive y acompané a 10 estudiantes de preparatoria en un programa intensivo de ingenieria del transporte, coordinando visitas tecnicas a proyectos de infraestructura y centros de investigacion para dar exposicion real del campo. Facilite actividades diarias de programacion, discusiones grupales y presentaciones.",
+          "Actue como mentora y punto de apoyo durante todo el programa, ayudando a resolver retos y mantener el compromiso estudiantil. Brinde retroalimentacion en presentaciones finales para reforzar tanto el conocimiento tecnico como la comunicacion."
+        ]
+      ],
+      activitiesDates: ["Ene 2026 a la fecha", "2018 a 2019"],
+      activitiesTitles: ["Miembro Distinguida", "Ganadora: Jugadora con Mayor Progreso"],
+      activitiesOrgs: ["Society of Women Engineers (SWE)", "Tempe High Girls JV Tennis"],
+      activitiesTexts: [
+        [
+          "Participe como voluntaria en Gear Day, ensenando ingenieria a estudiantes de K a 12 mediante actividades practicas como construccion de caleidoscopios y lanzamientos de cohetes. Tambien apoye en logistica del evento y trabajo directo con estudiantes para despertar interes en STEM, especialmente en grupos subrepresentados.",
+          "Recibi el reconocimiento de \"Miembro Distinguida\" por liderazgo sostenido, participacion activa y defensa de la inclusion de mujeres en ingenieria. Participo en talleres de desarrollo profesional, eventos de networking y actividades de alcance comunitario del capitulo SWE en ASU."
+        ],
+        [
+          "Competi en el equipo femenil JV de tenis de Tempe High School y recibi el premio a Jugadora con Mayor Progreso por dedicacion constante, disciplina y crecimiento medible en desempeno durante la temporada."
+        ]
+      ],
+      contactMsg: "Busco una pasantia de verano en dispositivos medicos, protesis, ingenieria clinica o ingenieria de calidad. Traigo mucha energia, curiosidad genuina y un compromiso real con el diseno centrado en el paciente. Si tu equipo esta trabajando en algo con significado y busca a alguien con ganas de aprender y aportar, me encantaria saber de ti. Platiquemos!",
+      footer: ["© 2026 Andrea Hassard-Escajeda", "Hecho con ♥ en Tempe, AZ"],
+      photoHint: "Haz clic en la foto para volver a ingles"
+    }
+  };
+
+  const q = (s) => document.querySelector(s);
+  const qa = (s) => Array.from(document.querySelectorAll(s));
+  const setText = (selector, value) => { const el = q(selector); if (el) el.textContent = value; };
+  const setHTML = (selector, value) => { const el = q(selector); if (el) el.innerHTML = value; };
+
+  function applyLanguage(lang) {
+    const t = translations[lang];
+    document.documentElement.lang = lang === "es" ? "es" : "en";
+    document.title = t.title;
+
+    qa(".wheel-wrap .nav-item").forEach((el, i) => { if (t.nav[i]) el.textContent = t.nav[i]; });
+    setText(".wheel-name p", t.subtitle);
+    setText(".scroll-hint span", t.scroll);
+    qa(".sec-label").forEach((el, i) => { if (t.secLabels[i]) el.textContent = t.secLabels[i]; });
+    qa(".sec-title").forEach((el, i) => { if (t.secTitles[i]) el.textContent = t.secTitles[i]; });
+
+    qa(".about-text p").forEach((el, i) => { if (t.about[i]) el.innerHTML = t.about[i]; });
+    qa(".metric-lbl").forEach((el, i) => { if (t.metricLabels[i]) el.textContent = t.metricLabels[i]; });
+
+    qa(".skills-row .sk").forEach((card, i) => {
+      if (!t.skills[i]) return;
+      const h3 = card.querySelector("h3");
+      const p = card.querySelector("p");
+      if (h3) h3.textContent = t.skills[i].h3;
+      if (p) p.textContent = t.skills[i].p;
+    });
+
+    qa("#projects .proj-item").forEach((item, i) => {
+      if (t.projectDates[i]) {
+        const date = item.querySelector(".proj-date");
+        if (date) date.innerHTML = t.projectDates[i];
+      }
+      if (!t.projects[i]) return;
+      const h3 = item.querySelector("h3");
+      const p = item.querySelectorAll("p");
+      if (h3) h3.textContent = t.projects[i].h3;
+      if (p[0]) p[0].textContent = t.projects[i].p1;
+      if (p[1]) p[1].textContent = t.projects[i].p2;
+    });
+
+    qa("#experience .exp-item").forEach((item, i) => {
+      if (!t.expTexts[i]) return;
+      const when = item.querySelector(".exp-when");
+      const eloc = item.querySelector(".eloc");
+      const org = item.querySelector(".eorg");
+      const ps = item.querySelectorAll("p");
+      if (when && t.expDates[i]) {
+        when.childNodes[0].nodeValue = t.expDates[i];
+      }
+      if (eloc && i === 0) eloc.textContent = "Tempe, AZ";
+      if (eloc && i === 1) eloc.textContent = "Laveen, AZ";
+      if (eloc && (i === 2 || i === 3)) eloc.textContent = "Tempe, AZ";
+      if (org && t.expOrgs[i]) org.textContent = t.expOrgs[i];
+      t.expTexts[i].forEach((txt, j) => { if (ps[j]) ps[j].textContent = txt; });
+    });
+
+    qa("#activities .exp-item").forEach((item, i) => {
+      const when = item.querySelector(".exp-when");
+      const h3 = item.querySelector("h3");
+      const org = item.querySelector(".eorg");
+      const ps = item.querySelectorAll("p");
+      if (when && t.activitiesDates[i]) when.textContent = t.activitiesDates[i];
+      if (h3 && t.activitiesTitles[i]) h3.textContent = t.activitiesTitles[i];
+      if (org && t.activitiesOrgs[i]) org.textContent = t.activitiesOrgs[i];
+      (t.activitiesTexts[i] || []).forEach((txt, j) => { if (ps[j]) ps[j].textContent = txt; });
+    });
+
+    setText("#contact .ct-msg", t.contactMsg);
+    const footerSpans = qa("footer > span");
+    if (footerSpans[0]) footerSpans[0].textContent = t.footer[0];
+    if (footerSpans[1]) footerSpans[1].innerHTML = t.footer[1].replace("♥", '<span class="heart">&hearts;</span>');
+
+    const photo = q(".wheel-photo");
+    if (photo) {
+      photo.setAttribute("title", t.photoHint);
+      photo.setAttribute("aria-label", t.photoHint);
+    }
+  }
+
+  let currentLang = "en";
+  const photo = q(".wheel-photo");
+  if (photo) {
+    photo.setAttribute("role", "button");
+    photo.setAttribute("tabindex", "0");
+    applyLanguage(currentLang);
+    photo.addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "es" : "en";
+      applyLanguage(currentLang);
+    });
+    photo.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        currentLang = currentLang === "en" ? "es" : "en";
+        applyLanguage(currentLang);
+      }
+    });
+  }
+
+  /* ─── Scroll-reveal observer ─── */
+  const revealEls = document.querySelectorAll(".reveal");
+  if (revealEls.length && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("visible"));
+  }
+
+})();
+</script>
+</body>
+</html>
